@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ivory Keys: play your DAW from your Mac keyboard</title>
-<meta name="description" content="Ivory Keys turns your Mac keyboard into a MIDI keyboard for Pro Tools, Logic, Ableton and every DAW, with 115+ chord progressions, scale lock, a tempo-synced arpeggiator and a step sequencer. Free.">
+<meta name="description" content="Ivory Keys turns your Mac keyboard into a MIDI keyboard for Pro Tools, Logic, Ableton and every DAW, with 115+ chord progressions, scale lock, a tempo-synced arpeggiator and a step sequencer. Try it free for 14 days, then $6.99.">
 <meta property="og:title" content="Ivory Keys: play your DAW from your Mac keyboard">
-<meta property="og:description" content="A free MIDI keyboard for your Mac's keys. Works in Pro Tools without fighting its shortcuts.">
+<meta property="og:description" content="A MIDI keyboard for your Mac's keys, for the price of a coffee. Works in Pro Tools without fighting its shortcuts.">
 <meta property="og:image" content="img/keyboard.png">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,6 +59,16 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 }
 .btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 14px 36px rgba(47,116,234,.45); }
 .btn.big { font-size: 19px; padding: 16px 30px; }
+.btn.ghost { background: rgba(255,255,255,.08); box-shadow: none; border: 1px solid var(--card-line); }
+.btn.ghost:hover { background: rgba(255,255,255,.14); box-shadow: none; }
+.price { max-width: 480px; margin: 0 auto; text-align: center; padding: 38px 32px; }
+.price .amount { font-family: var(--display); font-size: 72px; font-weight: 800; line-height: 1; }
+.price .once { color: var(--muted); margin: 8px 0 22px; }
+.price ul { list-style: none; padding: 0; text-align: left; margin: 0 0 26px; display: grid; gap: 10px; }
+.price li { padding-left: 28px; position: relative; color: var(--fg); }
+.price li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 700; }
+.price small { display: block; color: var(--muted); margin-top: 14px; font-size: 14px; }
+.price .trial { display: inline-block; margin-top: 16px; font-weight: 600; }
 .btn svg { width: 20px; height: 20px; }
 
 /* Hero */
@@ -154,24 +164,26 @@ footer { border-top: 1px solid var(--card-line); padding: 28px 0 40px; color: va
       <a href="#features">Features</a>
       <a href="#safety">Privacy</a>
       <a href="#faq">FAQ</a>
-      <a class="btn" href="https://github.com/calinveres/ivory-keys/releases/latest/download/Ivory-Keys.dmg">Download</a>
+      <a href="try.html">Free trial</a>
+      <a class="btn" href="#buy">Buy · $6.99</a>
     </div>
   </nav>
 
   <header class="hero">
-    <span class="eyebrow">Free for Mac · Version 1.0</span>
+    <span class="eyebrow">For Mac · $6.99, about the price of a coffee</span>
     <h1>Play your DAW from your <em>Mac keyboard</em></h1>
     <p class="lede">Ivory Keys turns the keys you already have into a MIDI keyboard. It works in Pro Tools, Logic, Ableton and every other DAW, so you can sketch a melody on the couch, on a plane, or anywhere your MIDI keyboard isn't.</p>
     <div class="cta">
-      <a class="btn big" href="https://github.com/calinveres/ivory-keys/releases/latest/download/Ivory-Keys.dmg">
+      <a class="btn big" href="try.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
-        Download Ivory Keys for Mac
+        Try it free for 14 days
       </a>
-      <small>macOS 14 Sonoma or newer · Apple silicon and Intel · 3.6 MB</small>
+      <a class="btn big ghost" href="#buy">Buy for $6.99</a>
+      <small>macOS 14 Sonoma or newer · Apple silicon and Intel · 5 MB</small>
     </div>
     <div class="trust">
       <span>Signed and notarized by Apple</span>
-      <span>Never connects to the internet</span>
+      <span>Works offline</span>
       <span>No account, no tracking</span>
     </div>
     <div class="shot"><img src="img/keyboard.png" alt="The Ivory Keys keyboard window with transpose, octave, velocity and arpeggiator controls over two octaves, and a key guide underneath" width="1600" height="638"></div>
@@ -291,6 +303,8 @@ footer { border-top: 1px solid var(--card-line); padding: 28px 0 40px; color: va
       <p>The layout feels like Logic's Musical Typing, so you already know it.</p>
     </div>
     <div class="grid">
+      <div class="card"><h3>Write by vibe</h3><p>Pick a feeling (dreamy, dark, late night, gospel, dance…) and Ivory writes the chords, voicing, rhythm and tempo. Lock the chords you love and roll again.</p></div>
+      <div class="card"><h3>Pro voicings &amp; grooves</h3><p>Drop 2, shell, rootless, open and stab voicings, 7ths to 13ths, and grooves from house stabs and 2-step to gospel pushes, with humanize.</p></div>
       <div class="card"><h3>Velocity &amp; humanize</h3><p>Set velocity with <kbd>C</kbd> <kbd>V</kbd> or the slider, and add a little random variation so takes sound less robotic.</p></div>
       <div class="card"><h3>Pitch bend &amp; mod</h3><p>Bend with <kbd>1</kbd> <kbd>2</kbd> and a smooth glide, and set modulation with <kbd>3</kbd>–<kbd>8</kbd>. It can also send breath, expression or brightness.</p></div>
       <div class="card"><h3>Sustain pedal</h3><p>Hold <kbd>Tab</kbd> like a pedal, or tap it to switch sustain on and off.</p></div>
@@ -305,7 +319,7 @@ footer { border-top: 1px solid var(--card-line); padding: 28px 0 40px; color: va
       <div>
         <h2>Your keys stay yours</h2>
         <p>Ivory Keys needs keyboard access to turn keys into notes, the same permission any keyboard utility uses. Here's exactly what it does with it, and what it doesn't.</p>
-        <div class="hash" id="sha">SHA-256 of Ivory-Keys.dmg (v1.0):<br><span>4ddad9a6bcd842be202ca2520c270da3c96a72ae836e3f6309ca5dbcbc632898</span></div>
+        <div class="hash" id="sha">SHA-256 of Ivory-Keys.dmg (v1.0):<br><span>2b3e2229b9459aa81cc293efb499ad679a92549cd351096eeb78c5e083d0a365</span></div>
       </div>
       <ul>
         <li><b>It never records or saves what you type.</b> Keys only become notes while piano mode is on.</li>
@@ -327,6 +341,23 @@ footer { border-top: 1px solid var(--card-line); padding: 28px 0 40px; color: va
     </div>
   </section>
 
+  <section id="buy">
+    <div class="section-head"><h2>The price of a coffee</h2><p>Perfect for producing, travel and quick ideas. Try everything free for 14 days. If you like it, keep it for one small payment.</p></div>
+    <div class="price card hl">
+      <div class="amount">$6.99</div>
+      <div class="once">one time · yours to keep</div>
+      <ul>
+        <li>Every feature: chords, progressions, arpeggiator, step sequencer, chord glide, melody ideas, key finder</li>
+        <li>Built-in piano for playing with no DAW open</li>
+        <li>Free updates for version 1</li>
+        <li>Works on up to 3 of your Macs</li>
+      </ul>
+      <a class="btn big" href="https://buy.polar.sh/polar_cl_ix84pjrI9KvGS9DqKnVGSmwjENCtMbfunArWU3w2JSz">Buy Ivory Keys</a>
+      <small>Secure checkout by Polar. Your license key is on your receipt right away. One key works on up to 3 of your Macs.</small>
+      <a class="trial" href="try.html">Or try it free for 14 days</a>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="section-head"><h2>Questions</h2></div>
     <div class="faq">
@@ -335,8 +366,10 @@ footer { border-top: 1px solid var(--card-line); padding: 28px 0 40px; color: va
       <details><summary>Will it mess with typing in other apps?</summary><p>No. Ivory Keys only takes over the playing keys while piano mode is on and a music app is in front. <kbd>Caps Lock</kbd> switches it off whenever you want to type.</p></details>
       <details><summary>How do I sync the arpeggiator to my session?</summary><p>Send MIDI Beat Clock to “Ivory Clock”. In Pro Tools that's Setup → MIDI → MIDI Beat Clock, then tick Ivory Clock. Ivory Keys follows your tempo and starts in time when you press play. Without clock it uses its own tempo, with tap tempo.</p></details>
       <details><summary>How do I get an arp or sequence into my track?</summary><p>Two ways. Record it: arm a MIDI or instrument track and press record while it plays (with MIDI Beat Clock on, it stays on the grid). Or drag it: grab <b>Drag MIDI</b> in the Arp / Seq drawer and drop it on a track to get a one-bar MIDI clip. Clicking the button shows the file in Finder instead, saved in Music › Ivory Keys MIDI.</p></details>
-      <details><summary>Does it make sound by itself?</summary><p>No. Like a hardware MIDI keyboard, it plays whatever instrument is on your record-armed track.</p></details>
-      <details><summary>Is it really free?</summary><p>Yes. There are no ads, no trial and no account.</p></details>
+      <details><summary>Does it make sound by itself?</summary><p>In your DAW it plays whatever instrument is on your record-armed track, like a hardware MIDI keyboard. With no DAW open, it has a simple built-in piano so you can try out chords and ideas anywhere.</p></details>
+      <details><summary>How does the free trial work?</summary><p>Enter your email to get the download and a free trial key (no card). Paste the key into Ivory Keys and everything works for 14 days. After that, Ivory Keys asks for a license key before it plays again. Buy it for $6.99 and your key shows up right away; paste it in once.</p></details>
+      <details><summary>I bought it. Where's my key?</summary><p>On your receipt right after paying, and in your Polar customer page any time. In Ivory Keys, open Settings → General → License, paste the key and click <b>Activate</b>. That needs the internet once; after that Ivory Keys works offline. Lost it? Click <b>Find key</b> in the same place to open your Polar customer page.</p></details>
+      <details><summary>Can I move it to a new Mac?</summary><p>Yes. One key works on up to 3 Macs. To free one up, click <b>Remove</b> in Settings → General → License on the old Mac, then activate on the new one.</p></details>
       <details><summary>How do I uninstall it?</summary><p>Quit Ivory Keys from its menu bar icon and drag it from Applications to the Trash. You can also remove it from System Settings → Privacy &amp; Security → Accessibility.</p></details>
     </div>
   </section>
@@ -344,8 +377,11 @@ footer { border-top: 1px solid var(--card-line); padding: 28px 0 40px; color: va
   <div class="final">
     <img src="img/icon.png" alt="">
     <h2>Make music with the keys you have</h2>
-    <p>Free for macOS 14 and newer.</p>
-    <a class="btn big" href="https://github.com/calinveres/ivory-keys/releases/latest/download/Ivory-Keys.dmg">Download Ivory Keys</a>
+    <p>Perfect for producing, travel and quick ideas. Free for 14 days, then $6.99. For macOS 14 and newer.</p>
+    <div class="cta">
+      <a class="btn big" href="#buy">Buy for $6.99</a>
+      <a class="btn big ghost" href="try.html">Free trial</a>
+    </div>
   </div>
 
   <footer>
