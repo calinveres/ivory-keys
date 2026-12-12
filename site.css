@@ -19,7 +19,7 @@ b { font-weight: 650; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
 
-nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 26px; letter-spacing: -.02em; text-decoration: none; }
 .brand img { width: 40px; height: 40px; }
 .links { display: flex; align-items: center; gap: 28px; font-weight: 600; font-size: 15px; }
@@ -34,16 +34,16 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 .btn.small { min-height: 40px; padding: 0 16px; font-size: 15px; }
 
 /* Top of the page */
-.top { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 48px; align-items: end; padding: 16px 0 12px; }
-.top h1 { font-size: clamp(46px, 6.2vw, 88px); font-weight: 850; letter-spacing: -.045em; line-height: .92; }
+.top { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 48px; align-items: start; padding: 4px 0 8px; }
+.top h1 { font-size: clamp(48px, 6.6vw, 96px); font-weight: 850; letter-spacing: -.05em; line-height: .9; }
 .top p { font-size: 18px; line-height: 1.5; }
-.price { font-size: clamp(76px, 8vw, 116px); font-weight: 900; letter-spacing: -.065em; line-height: .8; margin: 30px 0 18px -.03em; }
+.price { font-size: clamp(76px, 8vw, 116px); font-weight: 900; letter-spacing: -.065em; line-height: .8; margin: 16px 0 16px -.03em; }
 .top .once { margin: 0; }
 .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .req { margin-top: 14px; font-size: 14px; color: var(--soft); }
 
 /* The keyboard: two pictures of the app, idle and lit. Pressing a key uncovers that key on the lit one. */
-.scroller { padding-bottom: 36px; scrollbar-width: none; }
+.scroller { margin-top: 10px; padding-bottom: 26px; scrollbar-width: none; }
 .scroller::-webkit-scrollbar { display: none; }
 /* Tall enough for the tallest skin, so nothing moves when you switch. */
 .stage { display: flex; align-items: flex-end; aspect-ratio: 2184 / 1139; }
