@@ -8,7 +8,7 @@
   const keys = CODES.map((_, n) => { const i = document.createElement('i'); i.dataset.n = n; kb.appendChild(i); return i; });
   let skin = SKINS[0];
 
-  const src = (s, pic) => 'img/skins/' + s.id + '-' + pic + '.webp';
+  const src = (s, pic) => 'img/skins/' + s.id + '-' + pic + '.webp?v=30';
   let mode = 'off';   // which picture is behind the keys: off, arp or seq
   function show(s) {
     skin = s;
@@ -42,7 +42,7 @@
   SKINS.forEach(s => {
     const b = document.createElement('button');
     b.type = 'button'; b.dataset.id = s.id;
-    b.innerHTML = '<img class="pv" src="img/skins/thumbs/' + s.id + '.webp" alt="" loading="lazy" decoding="async">' + s.name;
+    b.innerHTML = '<img class="pv" src="img/skins/thumbs/' + s.id + '.webp?v=30" alt="" loading="lazy" decoding="async">' + s.name;
     b.onclick = () => show(s);
     b.onpointerenter = () => { new Image().src = src(s, mode); new Image().src = src(s, 'on'); };
     chips.appendChild(b);
