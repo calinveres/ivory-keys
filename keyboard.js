@@ -29,7 +29,12 @@
         const tl = L ? L.r : l, tr = R ? R.l : r;
         pts = [[tl, s.top], [tr, s.top], [tr, s.blackEnd], [r, s.blackEnd], [r, s.bottom], [l, s.bottom], [l, s.blackEnd], [tl, s.blackEnd]];
       }
-      el.style.clipPath = 'polygon(' + pts.map(p => P(p[0], p[1])).join(',') + ')';
+      // Grow the clip a hair so the lit (all-blue) picture covers the key's own edge,
+      // instead of leaving a thin white rim of the idle picture around a pressed key.
+      const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+      const gx = 0.0016, gy = 0.004;
+      const grown = pts.map(([x, y]) => [x + (x < cx ? -gx : gx), y + (y < cy ? -gy : gy)]);
+      el.style.clipPath = 'polygon(' + grown.map(p => P(p[0], p[1])).join(',') + ')';
     });
     chips.querySelectorAll('button').forEach(c => c.setAttribute('aria-pressed', c.dataset.id === s.id));
   }
