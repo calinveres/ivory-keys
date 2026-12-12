@@ -36,7 +36,7 @@
   SKINS.forEach(s => {
     const b = document.createElement('button');
     b.type = 'button'; b.dataset.id = s.id;
-    b.innerHTML = '<span style="background:linear-gradient(135deg,' + s.chip[0] + ' 50%,' + s.chip[1] + ' 50%)"></span>' + s.name;
+    b.innerHTML = '<img class="pv" src="img/skins/thumbs/' + s.id + '.webp" alt="" loading="lazy" decoding="async">' + s.name;
     b.onclick = () => show(s);
     b.onpointerenter = () => { new Image().src = src(s, mode); new Image().src = src(s, 'on'); };
     chips.appendChild(b);

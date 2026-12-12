@@ -65,11 +65,12 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 .skins h2 { font-size: 17px; letter-spacing: -.01em; margin-bottom: 10px; }
 .skins h2 span { font-weight: 400; color: var(--soft); letter-spacing: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips button { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 13px 0 8px; border: 1.5px solid var(--line); border-radius: var(--r);
+.chips button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 5px 15px 5px 6px; border: 1.5px solid var(--line); border-radius: var(--r);
   background: none; color: var(--ink); font: 600 14px/1 Archivo, "Helvetica Neue", sans-serif; cursor: pointer; }
 .chips button:hover { border-color: var(--ink); }
 .chips button[aria-pressed=true] { background: var(--hot); border-color: var(--hot); color: #fff; }
-.chips span { width: 24px; height: 24px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.chips .pv { width: 76px; height: 28px; object-fit: cover; object-position: center; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.28); flex: none; }
+.chips button[aria-pressed=true] .pv { box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
 
 /* Sections */
 .paper, .dark { transition: background-color .35s ease; }
@@ -145,7 +146,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; } section.wrap { padding: 72px 20px; }
-  .scroller { overflow-x: auto; overflow-y: hidden; margin: -30px -20px 0; padding: 30px 20px 44px; } .stage { min-width: 640px; }
+  .scroller { margin-top: 6px; padding-bottom: 22px; } .stage { min-width: 0; }
   .links a:not(.btn) { display: none; }
   .top { padding: 20px 0 12px; } .acts .btn { flex: 1 1 auto; }
   .spec div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -177,3 +178,47 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12
 
 /* Only the top hero band recolors with the chosen skin; the rest stays neutral grey/white. */
 .topband { background: var(--bg); transition: background-color .35s ease; }
+
+
+/* --- bold graphic accents --- */
+h2.hbar::before {
+  content: ""; display: block; width: 54px; height: 6px; border-radius: 3px;
+  background: var(--hot); margin: 0 0 20px;
+}
+.dark h2.hbar::before { background: #fff; opacity: .92; }
+.stats b { color: var(--hot); }
+@media (max-width: 620px) {
+  .stats b { font-size: 46px; }
+  h2.hbar::before { width: 46px; height: 5px; margin-bottom: 16px; }
+}
+
+/* --- Splice-inspired: waveform graphics, dark drop band, pills --- */
+.wv { display: block; width: 100%; height: 100%; }
+.drop { background: #0e0f12; color: #fff; padding: 76px 0; text-align: center; }
+.drop .wrap { max-width: 940px; }
+.deyebrow { font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--hot); margin: 0 0 16px; }
+.drop h2 { font-size: clamp(34px, 5vw, 62px); letter-spacing: -.035em; line-height: 1; }
+.drop .wave { color: var(--hot); height: 92px; margin: 34px 0; }
+.drop .wave .wv { height: 92px; }
+.drop p { color: rgba(255,255,255,.72); max-width: 620px; margin: 0 auto; font-size: 18px; line-height: 1.55; }
+.wavediv { color: color-mix(in oklab, var(--hot) 60%, var(--paper)); }
+.wavediv .wrap { padding: 8px 20px; }
+.wavediv .wv { height: 52px; opacity: .85; }
+
+/* rounder pills */
+.btn, .chips button, .parts { border-radius: 999px; }
+
+@media (max-width: 620px) {
+  .drop { padding: 56px 0; }
+  .drop .wave, .drop .wave .wv { height: 68px; }
+  .wavediv .wv { height: 40px; }
+}
+
+/* ghosted keyboard behind the drop band */
+.drop { position: relative; overflow: hidden; }
+.drop > .wrap { position: relative; z-index: 2; }
+.kbghost { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.kbghost img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%;
+  opacity: .14; filter: grayscale(.35) contrast(1.05) brightness(1.15);
+  -webkit-mask-image: radial-gradient(130% 120% at 50% 55%, #000 38%, transparent 82%);
+  mask-image: radial-gradient(130% 120% at 50% 55%, #000 38%, transparent 82%); }
