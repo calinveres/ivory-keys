@@ -146,7 +146,11 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; } section.wrap { padding: 72px 20px; }
-  .scroller { margin-top: 6px; padding-bottom: 22px; } .stage { min-width: 0; }
+  .scroller { margin-top: 6px; padding-bottom: 22px; overflow: hidden; }
+  /* Zoom to just the keys so they are big enough to play on a phone. */
+  .stage { min-width: 0; aspect-ratio: var(--kbz-ar, 2184 / 1139); align-items: flex-start;
+    overflow: hidden; border-radius: 12px; box-shadow: 0 10px 22px rgba(0,0,0,.22); }
+  .kb { transform-origin: 0 0; transform: scale(var(--kbz-scale, 1)) translate(var(--kbz-tx, 0px), var(--kbz-ty, 0px)); filter: none; }
   .links a:not(.btn) { display: none; }
   .top { padding: 20px 0 12px; } .acts .btn { flex: 1 1 auto; }
   .spec div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
