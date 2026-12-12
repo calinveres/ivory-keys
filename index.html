@@ -319,11 +319,11 @@ footer { border-top: 1px solid var(--card-line); padding: 28px 0 40px; color: va
       <div>
         <h2>Your keys stay yours</h2>
         <p>Ivory Keys needs keyboard access to turn keys into notes, the same permission any keyboard utility uses. Here's exactly what it does with it, and what it doesn't.</p>
-        <div class="hash" id="sha">SHA-256 of Ivory-Keys.dmg (v1.0):<br><span>2b3e2229b9459aa81cc293efb499ad679a92549cd351096eeb78c5e083d0a365</span></div>
+        <details class="verify"><summary>Verify your download (optional)</summary><div class="hash" id="sha">SHA-256 of Ivory-Keys.dmg (v1.0):<br><span>2b3e2229b9459aa81cc293efb499ad679a92549cd351096eeb78c5e083d0a365</span></div></details>
       </div>
       <ul>
         <li><b>It never records or saves what you type.</b> Keys only become notes while piano mode is on.</li>
-        <li><b>It has no internet code at all.</b> No analytics, no update pings, no account.</li>
+        <li><b>It only goes online for your license.</b> It sends your key and your Mac's name to our store, Polar, to activate, and checks a bought key now and then. Never what you type or play. No analytics, no tracking.</li>
         <li><b>It only plays in music apps</b> by default, and your other apps get your keys as normal.</li>
         <li><b>It's signed with a Developer ID and notarized by Apple</b>, so macOS has checked it for malware and it opens without warnings.</li>
         <li><b>It uses Apple's hardened runtime</b>, which stops other code from being injected into it.</li>
@@ -362,7 +362,7 @@ footer { border-top: 1px solid var(--card-line); padding: 28px 0 40px; color: va
     <div class="section-head"><h2>Questions</h2></div>
     <div class="faq">
       <details><summary>Which DAWs does it work with?</summary><p>Any app that takes MIDI input: Pro Tools, Logic Pro, GarageBand, Ableton Live, FL Studio, Studio One, Cubase, Nuendo, Reaper, Bitwig, Reason, Digital Performer and standalone instruments like Kontakt and Arturia. Ivory Keys shows up as a MIDI input called “Ivory Keys”.</p></details>
-      <details><summary>Why does it need Accessibility permission?</summary><p>So it can hear your keys while your DAW is the app in front, and stop those keys from also triggering DAW shortcuts. Ivory Keys never stores, logs or sends what you type, and it has no internet code.</p></details>
+      <details><summary>Why does it need Accessibility permission?</summary><p>So it can hear your keys while your DAW is the app in front, and stop those keys from also triggering DAW shortcuts. Ivory Keys never stores, logs or sends what you type. It only goes online to check your license key.</p></details>
       <details><summary>Will it mess with typing in other apps?</summary><p>No. Ivory Keys only takes over the playing keys while piano mode is on and a music app is in front. <kbd>Caps Lock</kbd> switches it off whenever you want to type.</p></details>
       <details><summary>How do I sync the arpeggiator to my session?</summary><p>Send MIDI Beat Clock to “Ivory Clock”. In Pro Tools that's Setup → MIDI → MIDI Beat Clock, then tick Ivory Clock. Ivory Keys follows your tempo and starts in time when you press play. Without clock it uses its own tempo, with tap tempo.</p></details>
       <details><summary>How do I get an arp or sequence into my track?</summary><p>Two ways. Record it: arm a MIDI or instrument track and press record while it plays (with MIDI Beat Clock on, it stays on the grid). Or drag it: grab <b>Drag MIDI</b> in the Arp / Seq drawer and drop it on a track to get a one-bar MIDI clip. Clicking the button shows the file in Finder instead, saved in Music › Ivory Keys MIDI.</p></details>
