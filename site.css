@@ -111,7 +111,7 @@ kbd { font: 600 14px/1 Archivo, "Helvetica Neue", sans-serif; display: inline-bl
 .tick b { color: var(--ink); }
 
 .buy { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: end; }
-.amount { font-size: clamp(110px, 17vw, 236px); font-weight: 900; letter-spacing: -.07em; line-height: .8; margin-left: -.04em; font-variant-numeric: lining-nums; }
+.amount { font-size: clamp(110px, 15vw, 210px); font-weight: 900; letter-spacing: -.07em; line-height: .8; margin-left: -.04em; font-variant-numeric: lining-nums; }
 .once { font-size: 19px; font-weight: 600; margin-top: 26px; }
 .buy .tick li { padding: 11px 0 11px 30px; color: var(--ink); }
 .buy .tick li:first-child { padding-top: 0; }
