@@ -4,390 +4,219 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ivory Keys: play your DAW from your Mac keyboard</title>
-<meta name="description" content="Ivory Keys turns your Mac keyboard into a MIDI keyboard for Pro Tools, Logic, Ableton and every DAW, with 115+ chord progressions, scale lock, a tempo-synced arpeggiator and a step sequencer. Try it free for 14 days, then $6.99.">
+<meta name="description" content="Ivory Keys turns your Mac keyboard into a MIDI keyboard for Pro Tools, Logic, Ableton and every DAW, with chord progressions, an arpeggiator, a step sequencer and 11 skins. Free for 14 days, then $6.99.">
 <meta property="og:title" content="Ivory Keys: play your DAW from your Mac keyboard">
-<meta property="og:description" content="A MIDI keyboard for your Mac's keys, for the price of a coffee. Works in Pro Tools without fighting its shortcuts.">
-<meta property="og:image" content="img/keyboard.png">
+<meta property="og:description" content="Turns your Mac keyboard into a MIDI keyboard for Pro Tools, Logic, Ableton and every other DAW.">
+<meta property="og:image" content="https://ivorykeys.app/img/share.jpg">
+<meta property="og:url" content="https://ivorykeys.app/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #14162a;
-  --bg2: #1b1d36;
-  --card: rgba(255,255,255,.05);
-  --card-line: rgba(255,255,255,.10);
-  --fg: #f3f4fa;
-  --muted: #a7adc4;
-  --accent: #4b93ff;
-  --accent-2: #6fb1ff;
-  --good: #4ad08a;
-  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
-  --body: "Figtree", -apple-system, "Helvetica Neue", sans-serif;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background:
-    radial-gradient(1100px 700px at 85% -5%, rgba(120,80,200,.35), transparent 70%),
-    radial-gradient(900px 700px at 0% 35%, rgba(31,116,240,.22), transparent 70%),
-    var(--bg);
-  color: var(--fg); font: 17px/1.6 var(--body);
-  -webkit-font-smoothing: antialiased;
-}
-a { color: var(--accent-2); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-h1, h2, h3 { font-family: var(--display); line-height: 1.08; letter-spacing: -.02em; }
-
-/* Nav */
-nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
-.brand { display: flex; align-items: center; gap: 10px; font: 800 24px var(--display); color: var(--fg); }
-.brand img { width: 36px; height: 36px; }
-.brand:hover { text-decoration: none; }
-.nav-links { display: flex; gap: 26px; align-items: center; font-weight: 600; font-size: 15px; }
-.nav-links a { color: var(--muted); }
-@media (max-width: 720px) { .nav-links a:not(.btn) { display: none; } }
-
-.btn {
-  display: inline-flex; align-items: center; gap: 10px; border-radius: 999px;
-  background: linear-gradient(180deg, #5aa0ff, #2f74ea); color: #fff !important;
-  font-weight: 700; padding: 12px 22px; box-shadow: 0 10px 30px rgba(47,116,234,.35);
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-.btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 14px 36px rgba(47,116,234,.45); }
-.btn.big { font-size: 19px; padding: 16px 30px; }
-.btn.ghost { background: rgba(255,255,255,.08); box-shadow: none; border: 1px solid var(--card-line); }
-.btn.ghost:hover { background: rgba(255,255,255,.14); box-shadow: none; }
-.price { max-width: 480px; margin: 0 auto; text-align: center; padding: 38px 32px; }
-.price .amount { font-family: var(--display); font-size: 72px; font-weight: 800; line-height: 1; }
-.price .once { color: var(--muted); margin: 8px 0 22px; }
-.price ul { list-style: none; padding: 0; text-align: left; margin: 0 0 26px; display: grid; gap: 10px; }
-.price li { padding-left: 28px; position: relative; color: var(--fg); }
-.price li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 700; }
-.price small { display: block; color: var(--muted); margin-top: 14px; font-size: 14px; }
-.price .trial { display: inline-block; margin-top: 16px; font-weight: 600; }
-.btn svg { width: 20px; height: 20px; }
-
-/* Hero */
-.hero { text-align: center; padding: 64px 0 24px; }
-.eyebrow { display: inline-block; font-weight: 600; font-size: 14px; color: var(--accent-2);
-  background: rgba(75,147,255,.12); border: 1px solid rgba(75,147,255,.3); padding: 6px 14px; border-radius: 999px; }
-.hero h1 { font-size: clamp(44px, 7.4vw, 88px); font-weight: 800; margin: 22px auto 0; max-width: 900px; }
-.hero h1 em { font-style: normal; background: linear-gradient(90deg, #6fb1ff, #a98bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero p.lede { font-size: clamp(18px, 2.1vw, 21px); color: var(--muted); max-width: 680px; margin: 22px auto 0; }
-.cta { margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.cta small { color: var(--muted); font-size: 14px; }
-.trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 22px; color: var(--muted); font-size: 14px; font-weight: 500; }
-.trust span::before { content: "✓"; color: var(--good); font-weight: 700; margin-right: 7px; }
-.shot { margin: 56px auto 0; max-width: 1040px; }
-.shot img { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: 0 50px 100px rgba(0,0,0,.5); }
-
-/* Sections */
-section { padding: 96px 0 0; }
-.section-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
-.section-head h2 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 800; }
-.section-head p { color: var(--muted); margin-top: 14px; font-size: 18px; }
-
-.grid { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-.card { background: var(--card); border: 1px solid var(--card-line); border-radius: 20px; padding: 26px; }
-.card h3 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
-.card p { color: var(--muted); font-size: 16px; }
-.card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; margin-bottom: 16px;
-  background: linear-gradient(180deg, rgba(111,177,255,.25), rgba(111,177,255,.08)); border: 1px solid rgba(111,177,255,.3); }
-.card.hl { background: linear-gradient(180deg, rgba(75,147,255,.14), rgba(75,147,255,.04)); border-color: rgba(75,147,255,.35); }
-.tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-  color: #0b1530; background: var(--accent-2); padding: 3px 9px; border-radius: 999px; margin-left: 8px; vertical-align: 3px; }
-
-/* Split feature */
-.split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
-.split.rev { grid-template-columns: 1.15fr 1fr; }
-.split.rev .media { order: -1; }
-@media (max-width: 860px) { .split, .split.rev { grid-template-columns: 1fr; } .split.rev .media { order: 0; } }
-.split h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; }
-.split p { color: var(--muted); margin-top: 14px; }
-.split ul { margin-top: 18px; padding: 0; list-style: none; }
-.split li { padding: 7px 0 7px 30px; position: relative; }
-.split li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 700; }
-.media img { width: 100%; height: auto; border-radius: 18px; display: block; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
-
-kbd { font: 600 14px var(--body); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
-  border-bottom-width: 3px; border-radius: 7px; padding: 2px 8px; color: var(--fg); white-space: nowrap; }
-
-/* Steps */
-.steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-@media (max-width: 800px) { .steps { grid-template-columns: 1fr; } }
-.steps .card { position: relative; padding-top: 64px; }
-.steps .card::before { counter-increment: s; content: counter(s); position: absolute; top: 22px; left: 26px;
-  width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 15px/30px var(--body); text-align: center; }
-
-/* Safety */
-.safety { background: linear-gradient(180deg, rgba(74,208,138,.10), rgba(74,208,138,.03)); border: 1px solid rgba(74,208,138,.3);
-  border-radius: 24px; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-@media (max-width: 800px) { .safety { grid-template-columns: 1fr; padding: 28px; } }
-.safety h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; }
-.safety p { color: var(--muted); margin-top: 12px; }
-.safety ul { list-style: none; padding: 0; }
-.safety li { padding: 10px 0 10px 32px; position: relative; border-bottom: 1px solid rgba(255,255,255,.07); }
-.safety li:last-child { border-bottom: 0; }
-.safety li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 800; }
-.hash { font: 12px/1.5 ui-monospace, Menlo, monospace; color: var(--muted); word-break: break-all; margin-top: 16px;
-  background: rgba(0,0,0,.25); padding: 10px 12px; border-radius: 10px; }
-
-/* FAQ */
-.faq { max-width: 820px; margin: 0 auto; }
-details { border-bottom: 1px solid var(--card-line); padding: 18px 0; }
-summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--accent-2); font-size: 24px; line-height: 1; }
-details[open] summary::after { content: "–"; }
-details p { color: var(--muted); margin-top: 10px; }
-
-/* Final CTA + footer */
-.final { text-align: center; padding: 110px 0 40px; }
-.final img { width: 96px; height: 96px; }
-.final h2 { font-size: clamp(36px, 5vw, 60px); font-weight: 800; margin-top: 14px; }
-.final p { color: var(--muted); margin: 12px 0 28px; }
-footer { border-top: 1px solid var(--card-line); padding: 28px 0 40px; color: var(--muted); font-size: 14px;
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=14">
 </head>
 <body>
+<div class="topband">
 <div class="wrap">
   <nav>
     <a class="brand" href="#"><img src="img/icon.png" alt="">Ivory Keys</a>
-    <div class="nav-links">
+    <div class="links">
       <a href="#features">Features</a>
       <a href="#safety">Privacy</a>
-      <a href="#faq">FAQ</a>
-      <a href="try.html">Free trial</a>
-      <a class="btn" href="#buy">Buy · $6.99</a>
+      <a href="#faq">Questions</a>
+      <a class="btn small" href="#buy">Buy $6.99</a>
     </div>
   </nav>
 
-  <header class="hero">
-    <span class="eyebrow">For Mac · $6.99, about the price of a coffee</span>
-    <h1>Play your DAW from your <em>Mac keyboard</em></h1>
-    <p class="lede">Ivory Keys turns the keys you already have into a MIDI keyboard. It works in Pro Tools, Logic, Ableton and every other DAW, so you can sketch a melody on the couch, on a plane, or anywhere your MIDI keyboard isn't.</p>
-    <div class="cta">
-      <a class="btn big" href="try.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
-        Try it free for 14 days
-      </a>
-      <a class="btn big ghost" href="#buy">Buy for $6.99</a>
-      <small>macOS 14 Sonoma or newer · Apple silicon and Intel · 5 MB</small>
+  <header>
+    <div class="top">
+      <h1>Play your DAW from your Mac keyboard</h1>
+      <div>
+        <p>Ivory Keys turns the keys you type on into a MIDI keyboard for Pro Tools, Logic, Ableton and every other DAW. A great producer tool, with no external controller to carry.</p>
+        <div class="price">$6.99</div>
+        <p class="once">One payment, about the price of a coffee.</p>
+        <div class="acts">
+          <a class="btn" href="https://buy.polar.sh/polar_cl_ix84pjrI9KvGS9DqKnVGSmwjENCtMbfunArWU3w2JSz">Buy Ivory Keys</a>
+          <a class="btn line" href="try.html">Try it free</a>
+        </div>
+        <p class="req">Free for 14 days, no card. macOS 14 or newer.</p>
+      </div>
     </div>
-    <div class="trust">
-      <span>Signed and notarized by Apple</span>
-      <span>Works offline</span>
-      <span>No account, no tracking</span>
+    <div class="scroller"><div class="stage"><div class="kb" id="kb" role="img" aria-label="A playable Ivory Keys keyboard. Press A to apostrophe on your keyboard to play."><img src="img/skins/classic-off.webp" alt="" width="2184" height="904" fetchpriority="high"></div></div></div>
+    <div class="deck">
+      <div class="play">
+        <button class="btn" id="play" type="button" aria-pressed="false">Play the demo</button>
+        <div class="parts"><button type="button" data-part="chords" aria-pressed="false">Chords</button><button type="button" data-part="arp" aria-pressed="false">Arp</button><button type="button" data-part="seq" aria-pressed="false">Sequence</button></div>
+        <small>Or play it yourself: click the keys, or press A to ' on your own keyboard.</small>
+      </div>
+      <div class="skins">
+        <h2>11 skins <span>These are the real thing. Pick one and it changes here.</span></h2>
+        <div class="chips" id="chips"></div>
+      </div>
     </div>
-    <div class="shot"><img src="img/keyboard.png" alt="The Ivory Keys keyboard window with transpose, octave, velocity and arpeggiator controls over two octaves, and a key guide underneath" width="1600" height="638"></div>
   </header>
+</div>
+</div><!-- /topband -->
 
-  <section>
-    <div class="section-head">
-      <h2>Built for Pro Tools first</h2>
-      <p>Pro Tools has no built-in way to play notes from your computer keyboard. Ivory Keys fills that gap without getting in your way.</p>
+<div class="paper">
+  <section class="wrap">
+    <span class="eyebrow">Built with Pro Tools in mind</span>
+    <h2>Built for Pro Tools first</h2>
+    <p class="lead">Pro Tools has no built-in way to play notes from your computer keyboard. Ivory Keys adds one, and stays out of the way of everything else.</p>
+    <div class="three">
+      <div><h3>Notes, not shortcuts</h3><p>While Ivory Keys is on, the playing keys make music instead of triggering Pro Tools shortcuts. Hold <kbd>⌘</kbd>, <kbd>⌃</kbd> or <kbd>⌥</kbd> and you get the normal shortcuts back.</p></div>
+      <div><h3>One-click setup</h3><p>Click “Set Up Pro Tools” and Ivory Keys switches itself on under MIDI Input Devices. There's no IAC bus to configure and no routing to figure out.</p></div>
+      <div><h3>Opens with your DAW</h3><p>It starts hidden when Pro Tools, Logic or Ableton opens, and quits when you close it. <kbd>Caps Lock</kbd> switches the keys on and off.</p></div>
     </div>
-    <div class="grid">
-      <div class="card hl">
-        <div class="ic">⌨️</div>
-        <h3>Notes, not shortcuts</h3>
-        <p>While Ivory Keys is on, the playing keys make music instead of triggering Pro Tools shortcuts. Everything else still works as usual, and holding <kbd>⌘</kbd>, <kbd>⌃</kbd> or <kbd>⌥</kbd> gives you the normal shortcuts back.</p>
-      </div>
-      <div class="card hl">
-        <div class="ic">⚡️</div>
-        <h3>One-click Pro Tools setup</h3>
-        <p>Click “Set Up Pro Tools” and Ivory Keys turns itself on in Setup → MIDI → MIDI Input Devices. There's no IAC bus to configure and no routing to figure out.</p>
-      </div>
-      <div class="card hl">
-        <div class="ic">🎛️</div>
-        <h3>Opens with your DAW</h3>
-        <p>Ivory Keys starts hidden when Pro Tools, Logic, Ableton or another DAW opens, and quits when you close it. Press <kbd>⌘</kbd> + <kbd>Caps Lock</kbd> to bring it up, then <kbd>Caps Lock</kbd> to switch the keys on and off.</p>
-      </div>
+    <div class="stats">
+      <div><b>115+</b><span>chord progressions</span></div>
+      <div><b>11</b><span>playable skins</span></div>
+      <div><b>4</b><span>octaves of arp</span></div>
+      <div><b>3 Macs</b><span>one license key</span></div>
     </div>
   </section>
 
-  <section id="features">
-    <div class="split">
+  <section class="wrap" id="features" style="padding-top:0">
+    <h2>Chords, arps and sequences under the keys</h2>
+    <div class="feat">
       <div>
-        <h2>115+ chord progressions, one key each</h2>
-        <p>Open <b>Chords</b> under the keys, pick a key and a progression, and each white key plays the next chord. Progressions are written as numbers (I&nbsp;V&nbsp;vi&nbsp;IV, ii7&nbsp;V7&nbsp;Imaj7, i&nbsp;♭VI&nbsp;♭III&nbsp;♭VII), so they work in any key, and the black keys add colour chords like ♭VII and iv.</p>
+        <h3>One key, one chord</h3>
+        <p>Pick a key and a progression, and each white key plays the next chord. There are more than 115 to start from, written as numbers so they work in any key. Or choose a feeling, like dreamy, dark or gospel, and Ivory writes the chords, rhythm and tempo.</p>
         <ul>
-          <li>Pop, Rock, Worship, Gospel, Jazz, R&amp;B, Hip-Hop, Lo-Fi, EDM, Blues, Country, Latin and Cinematic</li>
-          <li>Any key, major, minor or modes like Dorian and Mixolydian</li>
-          <li>2 to 5 notes and inversions up or down, chord by chord</li>
-          <li>Loop a progression locked to your DAW's grid: it starts on the bar, follows your song and swaps progressions while it plays</li>
-          <li>Rhythms for the loop and Drag MIDI: hold, strum, 8ths, offbeat stabs, 3-3-2</li>
-          <li>Create a fresh progression in your key with one click, with hints for which chord comes next</li>
-          <li>Bass line mode turns any progression into a bass part for your bass synth</li>
-          <li>Plug in a MIDI keyboard and play it through the chords, arp and sequencer too</li>
-          <li>Transpose in half steps and keep playing C shapes</li>
+          <li>Lock the chords you like and write the rest again</li>
+          <li>Voicings from close and open to drop 2, shell and rootless</li>
+          <li>Grooves from house stabs and 2-step to gospel pushes</li>
+          <li>Loops in time with your session and follows its bars</li>
+          <li>Turns any progression into a bass line</li>
+          <li>Drag the result onto a track as MIDI</li>
         </ul>
       </div>
-      <div class="media"><img src="img/chords.png" alt="The Ivory Keys Chords drawer: key and progression pickers with Create, chord pads drawn as piano keys that you can drag to reorder, rhythm and tempo controls, and a big round Play loop button" loading="lazy" width="1400" height="1476"></div>
+      <div class="pic"><img src="img/ui-chords.webp" alt="The Chords drawer open under the keyboard, with a four-chord progression, the vibe writer and playback controls" loading="lazy" width="1700" height="2304"></div>
     </div>
-  </section>
-
-  <section>
-    <div class="split">
+    <div class="feat">
       <div>
-        <h2>An arpeggiator that keeps time with your session</h2>
-        <p>Hold a chord and Ivory Keys plays it as a pattern. Click <b>Chords / Arp / Seq</b> under the keys and every control slides open right there, with the notes lighting up as they play. Turn on MIDI Beat Clock and it locks to your DAW's tempo, so the arp you record lands on the grid.</p>
+        <h3>An arpeggiator that keeps time</h3>
+        <p>Hold a chord and Ivory plays it as a pattern. With MIDI Beat Clock on it follows your session's tempo, so what you record lands on the grid. With no DAW open, type a tempo or tap one.</p>
         <ul>
-          <li>Up, Down, Up &amp; Down, Random and As Played</li>
-          <li>1/4 to 1/32 notes, including triplets</li>
-          <li>Spread across up to 4 octaves</li>
-          <li>Adjustable note length, tap tempo and latch</li>
+          <li>Up, down, up and down, random, or as played</li>
+          <li>1/4 to 1/32 notes, including triplets, over up to 4 octaves</li>
+          <li>Latch it and keep both hands free</li>
         </ul>
       </div>
-      <div class="media"><img src="img/arp-drawer.png" alt="The Ivory Keys arpeggiator drawer open under the keyboard, with pattern, rate, octaves, tempo and the live note sequence" loading="lazy" width="1400" height="1108"></div>
+      <div class="pic"><img src="img/ui-arp.webp" alt="The Arp drawer open under the keyboard, with pattern, rate, octave and tempo controls" loading="lazy" width="1700" height="1476"></div>
     </div>
-  </section>
-
-  <section>
-    <div class="split">
+    <div class="feat">
       <div>
-        <h2>Draw a sequence, then drag it into your session</h2>
-        <p>Switch the drawer to <b>Arp / Seq</b> and pick <b>Step Sequencer</b> and click out a 16-step pattern. Hold any key and it plays from that note, so one pattern becomes a bass line in every key. When it sounds right, grab <b>Drag MIDI</b> and drop it on a track: it lands as a MIDI clip you can edit.</p>
+        <h3>Draw a sequence, play it in any key</h3>
+        <p>Click out a pattern of up to 16 steps. Hold a key and it plays from that note, so one pattern becomes a bass line anywhere on the keyboard.</p>
         <ul>
-          <li>Click or drag to draw notes across an octave</li>
-          <li>Accents for louder hits, ties to hold notes longer</li>
-          <li>1 to 16 steps, ready-made patterns, Random and shift</li>
-          <li>Drag MIDI works for arpeggios too, in Pro Tools, Logic, Ableton and more</li>
+          <li>Accents for louder hits, ties for longer notes</li>
+          <li>Ready-made patterns, random and shift</li>
+          <li>Drag it into your session as a MIDI clip</li>
         </ul>
       </div>
-      <div class="media"><img src="img/sequencer.png" alt="The Ivory Keys step sequencer: a 16-step piano-roll grid with accent and tie rows and a Drag MIDI button" loading="lazy" width="1400" height="1390"></div>
+      <div class="pic"><img src="img/ui-seq.webp" alt="The Sequence drawer: a 16-step grid with accent and tie rows" loading="lazy" width="1700" height="1857"></div>
     </div>
   </section>
 
-  <section>
-    <div class="split">
+  <section class="wrap" style="padding-top:0">
+    <h2>The rest of the keyboard</h2>
+    <dl class="spec">
+      <div><dt>Octave and velocity</dt><dd><kbd>Z</kbd> <kbd>X</kbd> move the octave, <kbd>C</kbd> <kbd>V</kbd> set how hard you play.</dd></div>
+      <div><dt>Pitch bend and mod</dt><dd>Bend with <kbd>1</kbd> <kbd>2</kbd>, set modulation with <kbd>3</kbd> to <kbd>8</kbd>. It can send breath, expression or brightness too.</dd></div>
+      <div><dt>Sustain</dt><dd>Hold <kbd>Tab</kbd> like a pedal, or tap it to switch sustain on and off.</dd></div>
+      <div><dt>Transpose</dt><dd><kbd>-</kbd> <kbd>=</kbd> move everything a half step, so C becomes C♯ and you keep playing the same shapes.</dd></div>
+      <div><dt>Scale lock</dt><dd>11 scales in any key. Every key you press lands on a note that fits.</dd></div>
+      <div><dt>Key finder</dt><dd>Sing or play into your Mac's microphone and Ivory tells you the key. Nothing is recorded.</dd></div>
+      <div><dt>Sounds of its own</dt><dd>With no DAW open you can play piano, electric piano, organ, strings, synth, bass and more.</dd></div>
+      <div><dt>Two layouts</dt><dd>Musical Typing, as in Logic, or a two-row piano with a wider range.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap travel" style="padding-top:0">
+    <h2>No controller needed. Make music anywhere.</h2>
+    <p class="lead">Ivory Keys <em>is</em> the keyboard. There's no external MIDI controller to pack, no cables, no power. If your Mac is with you, your studio is too, so an idea never has to wait until you're home.</p>
+    <div class="places">
+      <span>On a flight</span>
+      <span>A hotel room on tour</span>
+      <span>The back of the bus</span>
+      <span>A coffee shop</span>
+      <span>Backstage before a set</span>
+      <span>The couch at 2am</span>
+      <span>A friend's place</span>
+      <span>On the train</span>
+      <span>A writing session away from home</span>
+      <span>Anywhere you open your laptop</span>
+    </div>
+  </section>
+</div>
+
+<div class="dark" id="safety">
+  <section class="wrap">
+    <div class="two">
       <div>
-        <h2>Looks like it belongs in your DAW</h2>
-        <p>Ivory Keys takes on the colours of whichever DAW it's playing into: violet next to Pro Tools, green in Logic, orange in Ableton, and so on for FL Studio, Studio One, Cubase, Reaper, Bitwig and more.</p>
-        <ul>
-          <li>Switches by itself when you change apps</li>
-          <li>Mac-style buttons: hide, compact or full size</li>
-          <li>Prefer your own colour? Turn matching off in Settings</li>
-        </ul>
-      </div>
-      <div class="media"><img src="img/looks.png" alt="Ivory Keys in Pro Tools, Logic Pro and Ableton Live colours" loading="lazy" width="1400" height="1233"></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="split rev">
-      <div>
-        <h2>Never hit a wrong note</h2>
-        <p>Lock the keyboard to a scale and every key snaps to a note that fits. Add chords and one finger plays a full triad or seventh.</p>
-        <ul>
-          <li>11 scales, from Major and Dorian to Blues and Pentatonic, in any key</li>
-          <li>10 chord types, including diatonic chords that follow your scale</li>
-          <li>Latch: tap to hold notes and tap again to release</li>
-          <li>Transpose without changing octave</li>
-        </ul>
-      </div>
-      <div class="media"><img src="img/scale.png" alt="Ivory Keys chords and scales settings, with chord keys and My progressions" loading="lazy" width="1400" height="1005"></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-head">
-      <h2>Everything a real keyboard does</h2>
-      <p>The layout feels like Logic's Musical Typing, so you already know it.</p>
-    </div>
-    <div class="grid">
-      <div class="card"><h3>Write by vibe</h3><p>Pick a feeling (dreamy, dark, late night, gospel, dance…) and Ivory writes the chords, voicing, rhythm and tempo. Lock the chords you love and roll again.</p></div>
-      <div class="card"><h3>Pro voicings &amp; grooves</h3><p>Drop 2, shell, rootless, open and stab voicings, 7ths to 13ths, and grooves from house stabs and 2-step to gospel pushes, with humanize.</p></div>
-      <div class="card"><h3>Velocity &amp; humanize</h3><p>Set velocity with <kbd>C</kbd> <kbd>V</kbd> or the slider, and add a little random variation so takes sound less robotic.</p></div>
-      <div class="card"><h3>Pitch bend &amp; mod</h3><p>Bend with <kbd>1</kbd> <kbd>2</kbd> and a smooth glide, and set modulation with <kbd>3</kbd>–<kbd>8</kbd>. It can also send breath, expression or brightness.</p></div>
-      <div class="card"><h3>Sustain pedal</h3><p>Hold <kbd>Tab</kbd> like a pedal, or tap it to switch sustain on and off.</p></div>
-      <div class="card"><h3>Two layouts</h3><p>Musical Typing, as in Logic, or a two-row piano with a wider range.</p></div>
-      <div class="card"><h3>A window that stays put</h3><p>The keyboard floats above your DAW, with a compact mode, key letters and note names.</p></div>
-      <div class="card"><h3>Any MIDI channel</h3><p>Channels 1 to 16, plus <kbd>esc</kbd> for “all notes off” if anything gets stuck.</p></div>
-    </div>
-  </section>
-
-  <section id="safety">
-    <div class="safety">
-      <div>
-        <h2>Your keys stay yours</h2>
-        <p>Ivory Keys needs keyboard access to turn keys into notes, the same permission any keyboard utility uses. Here's exactly what it does with it, and what it doesn't.</p>
+        <h2>It hears your keys. It doesn't keep them.</h2>
+        <p>Ivory Keys needs keyboard access to turn keys into notes, the same permission any keyboard utility uses. Here's what it does with it.</p>
         <details class="verify"><summary>Verify your download (optional)</summary><div class="hash" id="sha">SHA-256 of Ivory-Keys.dmg (v1.0):<br><span>4874c9c8855344e2cf1ce7fe0d2dc2206a3c468a3f16eda959fc83c3880667a8</span></div></details>
       </div>
-      <ul>
+      <ul class="tick">
         <li><b>It never records or saves what you type.</b> Keys only become notes while piano mode is on.</li>
-        <li><b>It only goes online for your license.</b> It sends your key and your Mac's name to our store, Polar, to activate, and checks a bought key now and then. Never what you type or play. No analytics, no tracking.</li>
-        <li><b>It only plays in music apps</b> by default, and your other apps get your keys as normal.</li>
-        <li><b>It's signed with a Developer ID and notarized by Apple</b>, so macOS has checked it for malware and it opens without warnings.</li>
-        <li><b>It uses Apple's hardened runtime</b>, which stops other code from being injected into it.</li>
+        <li><b>It only goes online for your license.</b> It sends your key and your Mac's name to our store, Polar, to activate, and checks a bought key now and then. No analytics, no tracking.</li>
+        <li><b>It only plays in music apps</b> by default. Your other apps get your keys as normal.</li>
         <li><b>It can't see your passwords.</b> macOS hides keystrokes from every keyboard tool while a password field is active.</li>
+        <li><b>It's signed and notarized by Apple</b>, so macOS has checked it for malware.</li>
       </ul>
     </div>
   </section>
+</div>
 
-  <section>
-    <div class="section-head"><h2>Up and running in a minute</h2></div>
-    <div class="steps">
-      <div class="card"><h3>Install</h3><p>Open <b>Ivory-Keys.dmg</b> and drag Ivory Keys into Applications.</p></div>
-      <div class="card"><h3>Allow keyboard access</h3><p>Open Ivory Keys and click <b>Allow…</b> in the welcome window, then switch Ivory Keys on in Accessibility.</p></div>
-      <div class="card"><h3>Play</h3><p>In Pro Tools, click <b>Set Up Pro Tools</b> once. Then press <kbd>⌘</kbd> + <kbd>Caps Lock</kbd> and play with <kbd>A</kbd> to <kbd>'</kbd>.</p></div>
-    </div>
-  </section>
-
+<div class="wrap">
   <section id="buy">
-    <div class="section-head"><h2>The price of a coffee</h2><p>Perfect for producing, travel and quick ideas. Try everything free for 14 days. If you like it, keep it for one small payment.</p></div>
-    <div class="price card hl">
-      <div class="amount">$6.99</div>
-      <div class="once">one time · yours to keep</div>
-      <ul>
-        <li>Every feature: chords, progressions, arpeggiator, step sequencer, chord glide, melody ideas, key finder</li>
-        <li>Built-in piano for playing with no DAW open</li>
-        <li>Free updates for version 1</li>
-        <li>Works on up to 3 of your Macs</li>
-      </ul>
-      <a class="btn big" href="https://buy.polar.sh/polar_cl_ix84pjrI9KvGS9DqKnVGSmwjENCtMbfunArWU3w2JSz">Buy Ivory Keys</a>
-      <small>Secure checkout by Polar. Your license key is on your receipt right away. One key works on up to 3 of your Macs.</small>
-      <a class="trial" href="try.html">Or try it free for 14 days</a>
+    <div class="buy">
+      <div>
+        <div class="amount">$6.99</div>
+        <p class="once">One payment, about the price of a coffee.</p>
+      </div>
+      <div>
+        <ul class="tick">
+          <li>Every feature and all 11 skins</li>
+          <li>Works on up to 3 of your Macs</li>
+          <li>Free updates for version 1</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="https://buy.polar.sh/polar_cl_ix84pjrI9KvGS9DqKnVGSmwjENCtMbfunArWU3w2JSz">Buy Ivory Keys</a>
+          <a class="btn line" href="try.html">Try it free for 14 days</a>
+        </div>
+        <p class="fineprint">Secure checkout by Polar. Your license key is on your receipt right away. Try it free for 14 days first, then all sales are final. Questions? <a href="mailto:help@ivorykeys.app">help@ivorykeys.app</a></p>
+      </div>
     </div>
   </section>
 
-  <section id="faq">
-    <div class="section-head"><h2>Questions</h2></div>
+  <section id="faq" style="padding-top:0">
+    <h2>Questions</h2>
     <div class="faq">
       <details><summary>Which DAWs does it work with?</summary><p>Any app that takes MIDI input: Pro Tools, Logic Pro, GarageBand, Ableton Live, FL Studio, Studio One, Cubase, Nuendo, Reaper, Bitwig, Reason, Digital Performer and standalone instruments like Kontakt and Arturia. Ivory Keys shows up as a MIDI input called “Ivory Keys”.</p></details>
       <details><summary>Why does it need Accessibility permission?</summary><p>So it can hear your keys while your DAW is the app in front, and stop those keys from also triggering DAW shortcuts. Ivory Keys never stores, logs or sends what you type. It only goes online to check your license key.</p></details>
       <details><summary>Will it mess with typing in other apps?</summary><p>No. Ivory Keys only takes over the playing keys while piano mode is on and a music app is in front. <kbd>Caps Lock</kbd> switches it off whenever you want to type.</p></details>
       <details><summary>How do I sync the arpeggiator to my session?</summary><p>Send MIDI Beat Clock to “Ivory Clock”. In Pro Tools that's Setup → MIDI → MIDI Beat Clock, then tick Ivory Clock. Ivory Keys follows your tempo and starts in time when you press play. Without clock it uses its own tempo, with tap tempo.</p></details>
-      <details><summary>How do I get an arp or sequence into my track?</summary><p>Two ways. Record it: arm a MIDI or instrument track and press record while it plays (with MIDI Beat Clock on, it stays on the grid). Or drag it: grab <b>Drag MIDI</b> in the Arp / Seq drawer and drop it on a track to get a one-bar MIDI clip. Clicking the button shows the file in Finder instead, saved in Music › Ivory Keys MIDI.</p></details>
-      <details><summary>Does it make sound by itself?</summary><p>In your DAW it plays whatever instrument is on your record-armed track, like a hardware MIDI keyboard. With no DAW open, it has a simple built-in piano so you can try out chords and ideas anywhere.</p></details>
+      <details><summary>How do I get an arp or sequence into my track?</summary><p>Two ways. Record it: arm a MIDI or instrument track and press record while it plays (with MIDI Beat Clock on, it stays on the grid). Or drag it: grab <b>Drag MIDI</b> in the Arp or Sequence tab and drop it on a track to get a one-bar MIDI clip. Clicking the button shows the file in Finder instead, saved in Music › Ivory Keys MIDI.</p></details>
+      <details><summary>Does it make sound by itself?</summary><p>In your DAW it plays whatever instrument is on your record-armed track, like a hardware MIDI keyboard. With no DAW open, it plays its own sounds: piano, electric piano, organ, strings, synth and more.</p></details>
       <details><summary>How does the free trial work?</summary><p>Enter your email to get the download and a free trial key (no card). Paste the key into Ivory Keys and everything works for 14 days. After that, Ivory Keys asks for a license key before it plays again. Buy it for $6.99 and your key shows up right away; paste it in once.</p></details>
       <details><summary>I bought it. Where's my key?</summary><p>On your receipt right after paying, and in your Polar customer page any time. In Ivory Keys, open Settings → General → License, paste the key and click <b>Activate</b>. That needs the internet once; after that Ivory Keys works offline. Lost it? Click <b>Find key</b> in the same place to open your Polar customer page.</p></details>
       <details><summary>Can I move it to a new Mac?</summary><p>Yes. One key works on up to 3 Macs. To free one up, click <b>Remove</b> in Settings → General → License on the old Mac, then activate on the new one.</p></details>
+      <details><summary>I'm updating from an older version. Will my key still work?</summary><p>Yes. Open the new version once while you're online and your key keeps working on its own, so you don't re-enter it. Each key is now tied to the Macs you use it on, so the app confirms it with the store that first time. After that it plays offline as before.</p></details>
       <details><summary>How do I uninstall it?</summary><p>Quit Ivory Keys from its menu bar icon and drag it from Applications to the Trash. You can also remove it from System Settings → Privacy &amp; Security → Accessibility.</p></details>
+      <details><summary>What's your refund policy?</summary><p>All sales are final, so Ivory Keys is non-refundable. That's why there's a free 14-day trial with every feature and all 11 skins, so you can try it fully before you buy and only pay once you're sure. Nothing here takes away rights the law gives you where you live.</p></details>
+      <details><summary>How do I get help?</summary><p>Email <a href="mailto:help@ivorykeys.app">help@ivorykeys.app</a> and we'll help you out.</p></details>
     </div>
   </section>
-
-  <div class="final">
-    <img src="img/icon.png" alt="">
-    <h2>Make music with the keys you have</h2>
-    <p>Perfect for producing, travel and quick ideas. Free for 14 days, then $6.99. For macOS 14 and newer.</p>
-    <div class="cta">
-      <a class="btn big" href="#buy">Buy for $6.99</a>
-      <a class="btn big ghost" href="try.html">Free trial</a>
-    </div>
-  </div>
-
   <footer>
-    <span>© 2026 Calin Veres. Ivory Keys is not affiliated with Avid, Apple, Ableton or Image-Line.</span>
-    <span><a href="https://github.com/calinveres/ivory-keys/releases">All versions</a></span>
+    <span>© 2026 Ivory Keys. All rights reserved. Ivory Keys is not affiliated with Avid, Apple, Ableton or Image-Line.</span>
+    <span><a href="mailto:help@ivorykeys.app">help@ivorykeys.app</a> · <a href="terms.html">Terms</a></span>
   </footer>
 </div>
+<script src="skins.js?v=14"></script>
+<script src="keyboard.js?v=14"></script>
 </body>
 </html>
