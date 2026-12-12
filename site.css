@@ -52,6 +52,14 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 .kb img { display: block; width: 100%; height: auto; pointer-events: none; }
 .kb i { position: absolute; inset: 0; opacity: 0; background-size: 100% 100%; cursor: pointer; touch-action: none; }
 .kb i.on { opacity: 1; }
+/* "Made for Mac" signalling */
+.plat { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .01em;
+  color: var(--hot, #1c5be0); background: color-mix(in oklab, var(--hot, #1c5be0) 14%, #fff 60%);
+  border: 1px solid color-mix(in oklab, var(--hot, #1c5be0) 30%, transparent);
+  padding: 6px 13px; border-radius: 999px; margin: 0 0 16px; }
+.macnote { display: none; background: #0e0f12; color: #fff; border-radius: 12px;
+  padding: 12px 15px; margin: 2px 0 14px; font-size: 14px; line-height: 1.45; }
+.macnote b { color: #fff; }
 .deck { display: grid; grid-template-columns: auto 1fr; gap: 14px 32px; align-items: start; padding-bottom: 72px; }
 .play { display: flex; flex-direction: column; gap: 10px; max-width: 250px; }
 .play .btn { width: 100%; background: var(--hot); border-color: var(--hot); transition: background-color .35s, border-color .35s; }
@@ -146,11 +154,11 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; } section.wrap { padding: 72px 20px; }
-  .scroller { margin-top: 6px; padding-bottom: 22px; overflow: hidden; }
-  /* Zoom to just the keys so they are big enough to play on a phone. */
-  .stage { min-width: 0; aspect-ratio: var(--kbz-ar, 2184 / 1139); align-items: flex-start;
-    overflow: hidden; border-radius: 12px; box-shadow: 0 10px 22px rgba(0,0,0,.22); }
-  .kb { transform-origin: 0 0; transform: scale(var(--kbz-scale, 1)) translate(var(--kbz-tx, 0px), var(--kbz-ty, 0px)); filter: none; }
+  .scroller { margin-top: 6px; padding-bottom: 22px; }
+  /* Show the whole Ivory Keys (Mac) app window, fit to the phone width. */
+  .stage { min-width: 0; }
+  .macnote { display: block; }
+  .plat { font-size: 12px; margin-bottom: 14px; }
   .links a:not(.btn) { display: none; }
   .top { padding: 20px 0 12px; } .acts .btn { flex: 1 1 auto; }
   .spec div { grid-template-columns: minmax(0, 1fr); gap: 4px; }

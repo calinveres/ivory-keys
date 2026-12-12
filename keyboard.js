@@ -37,13 +37,6 @@
       el.style.clipPath = 'polygon(' + grown.map(p => P(p[0], p[1])).join(',') + ')';
     });
     chips.querySelectorAll('button').forEach(c => c.setAttribute('aria-pressed', c.dataset.id === s.id));
-    // Mobile: zoom the view to just the playable keys so they are big enough to tap.
-    const xL = s.left - 0.01, xR = s.left + 11 * s.step + 0.01, yT = s.top - 0.035, yB = s.bottom + 0.025;
-    const cw = xR - xL, ch = yB - yT, sc = kb.closest('.scroller') || kb.parentElement;
-    sc.style.setProperty('--kbz-scale', (1 / cw).toFixed(4));
-    sc.style.setProperty('--kbz-tx', (-xL * 100).toFixed(3) + '%');
-    sc.style.setProperty('--kbz-ty', (-yT * 100).toFixed(3) + '%');
-    sc.style.setProperty('--kbz-ar', ((cw * s.w) / (ch * s.h)).toFixed(4));
   }
   SKINS.forEach(s => {
     const b = document.createElement('button');
