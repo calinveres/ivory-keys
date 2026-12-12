@@ -32,7 +32,7 @@
       // Grow the clip a hair so the lit (all-blue) picture covers the key's own edge,
       // instead of leaving a thin white rim of the idle picture around a pressed key.
       const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
-      const gx = 0.0016, gy = 0.004;
+      const gx = 0.004, gy = 0.007;
       const grown = pts.map(([x, y]) => [x + (x < cx ? -gx : gx), y + (y < cy ? -gy : gy)]);
       el.style.clipPath = 'polygon(' + grown.map(p => P(p[0], p[1])).join(',') + ')';
     });
