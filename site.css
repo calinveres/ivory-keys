@@ -108,6 +108,11 @@ section h2 { font-size: clamp(36px, 5vw, 68px); letter-spacing: -.04em; line-hei
 .feat li, .tick li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.45; }
 .feat img { width: 100%; height: auto; display: block; filter: drop-shadow(0 16px 24px rgba(0,0,0,.28)); }
 .feat .pic { position: sticky; top: 32px; }
+@media (min-width: 901px) {
+  .feat:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .feat:nth-of-type(even) > div:not(.pic) { order: 2; }
+  .feat:nth-of-type(even) .pic { order: 1; }
+}
 
 .spec { margin-top: 48px; border-bottom: 1px solid var(--line); }
 .spec div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; padding: 17px 0; border-top: 1px solid var(--line); }
