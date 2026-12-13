@@ -53,17 +53,6 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 .kb img { display: block; width: 100%; height: auto; pointer-events: none; }
 .kb i { position: absolute; inset: 0; opacity: 0; background-size: 100% 100%; cursor: pointer; touch-action: none; }
 .kb i.on { opacity: 1; }
-/* Notes that rise off a key as it plays */
-.kb-sparks { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 4; }
-.kb-spark { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
-  background: radial-gradient(circle at 50% 38%, #fff 0%, #fff 22%, var(--hot) 60%, transparent 74%);
-  box-shadow: 0 0 10px var(--hot), 0 0 22px var(--hot); opacity: 0; animation: sparkUp 1.1s cubic-bezier(.25,.6,.3,1) forwards; }
-@keyframes sparkUp {
-  0% { opacity: 0; transform: translate(0, 6px) scale(.35); }
-  20% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--dx, 0), -96px) scale(1.2); }
-}
-@media (prefers-reduced-motion: reduce) { .kb-sparks { display: none; } }
 /* "Made for macOS" eyebrow above the headline */
 .plat { display: block; margin: 0 0 16px; font-size: 14px; font-weight: 600;
   letter-spacing: .02em; color: var(--hot); }
