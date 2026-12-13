@@ -32,6 +32,9 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 .btn.line { background: transparent; color: var(--ink); }
 .btn.line:hover { background: var(--ink); color: #fff; }
 .btn.small { min-height: 40px; padding: 0 16px; font-size: 15px; }
+/* Free-trial call to action — the quick, no-card way in */
+.btn.try { background: var(--hot); border-color: var(--hot); color: #fff; }
+.btn.try:hover { background: var(--hot); border-color: var(--hot); filter: brightness(.92); }
 
 /* Top of the page */
 .top { padding: 6px 0 10px; }
