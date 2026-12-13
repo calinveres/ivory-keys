@@ -51,8 +51,9 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 .scroller::-webkit-scrollbar { display: none; }
 /* Tall enough for the tallest skin, so nothing moves when you switch. */
 /* Height follows the current skin's picture (img carries width/height, so no shift on load). */
-.stage { display: flex; align-items: flex-end; perspective: 1400px; }
-.kb { position: relative; width: 100%; filter: drop-shadow(0 22px 26px rgba(0,0,0,.32)); user-select: none; -webkit-user-select: none; transform-style: preserve-3d; will-change: transform; }
+.stage { display: flex; align-items: flex-end; }
+.kb { position: relative; width: 100%; user-select: none; -webkit-user-select: none;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,.16)) drop-shadow(0 30px 50px rgba(0,0,0,.30)); }
 .kb img { display: block; width: 100%; height: auto; pointer-events: none; }
 .kb i { position: absolute; inset: 0; opacity: 0; background-size: 100% 100%; cursor: pointer; touch-action: none; }
 .kb i.on { opacity: 1; }
