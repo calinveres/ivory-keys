@@ -113,6 +113,10 @@ section h2 { font-size: clamp(36px, 5vw, 68px); letter-spacing: -.04em; line-hei
   .feat:nth-of-type(even) > div:not(.pic) { order: 2; }
   .feat:nth-of-type(even) .pic { order: 1; }
 }
+.nobr { white-space: nowrap; }
+.appshot { margin: 0; }
+.appshot img { width: 100%; height: auto; display: block; border-radius: 10px; filter: drop-shadow(0 20px 40px rgba(0,0,0,.28)); }
+.appshot figcaption { margin-top: 18px; text-align: center; color: var(--soft); font-size: clamp(16px, 1.8vw, 20px); }
 
 .spec { margin-top: 48px; border-bottom: 1px solid var(--line); }
 .spec div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; padding: 17px 0; border-top: 1px solid var(--line); }
@@ -172,6 +176,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12
   .plat { font-size: 13px; margin-bottom: 14px; }
   .links a:not(.btn) { display: none; }
   .top { padding: 20px 0 12px; } .acts .btn { flex: 1 1 auto; }
+  .top h1 { font-size: clamp(34px, 11vw, 44px); }
   .spec div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .chips { grid-template-columns: 1fr 1fr; }
 }
