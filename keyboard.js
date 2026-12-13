@@ -61,7 +61,7 @@
       // on this first gesture to unlock it, or notes stay inaudible on Safari.
       try { const s = ac.createBufferSource(); s.buffer = ac.createBuffer(1, 1, 22050); s.connect(ac.destination); s.start(0); } catch (e) {}
     }
-    if (ac.state === 'suspended') ac.resume();
+    if (ac.state !== 'running') ac.resume();
   }
   // voice 'keys' for playing and chords, 'synth' for the arp and the sequence. Starts at `when`, lets go after `len` seconds if given.
   function sound(n, vel, voice, when, len) {
@@ -86,7 +86,13 @@
     if (len) stop(t + len);
     return { stop };
   }
-  function down(n) { up(n); keys[n].classList.add('on'); live[n] = sound(n, .8, 'keys'); }
+  function down(n) {
+    up(n); keys[n].classList.add('on');
+    // On Safari the very first note is dropped unless the context is actually running,
+    // so wait for resume() before sounding it; after that it's instant.
+    if (ac && ac.state === 'running') live[n] = sound(n, .8, 'keys');
+    else { audio(); ac.resume().then(() => { live[n] = sound(n, .8, 'keys'); }).catch(() => {}); }
+  }
   function up(n) { keys[n].classList.remove('on'); if (live[n]) { live[n].stop(); delete live[n]; } }
   const allUp = () => keys.forEach((_, n) => up(n));
 
@@ -133,7 +139,8 @@
     } };
     r.tick = setInterval(tick, 40); tick();
   }
-  playBtn.onclick = () => { if (playBtn.getAttribute('aria-pressed') === 'true') stopDemo(); else demo(PARTS, 4); };
+  // Keep the main demo calm: a gentle chord loop. The Chords/Arp/Sequence buttons show the busier parts.
+  playBtn.onclick = () => { if (playBtn.getAttribute('aria-pressed') === 'true') stopDemo(); else demo([PARTS[0]], 4); };
   tabs.forEach(t => t.onclick = () => {
     const p = PARTS.find(x => x.id === t.dataset.part), same = run && run.parts.length === 1 && run.parts[0] === p;
     if (same) stopDemo(); else demo([p], 4);
@@ -165,5 +172,5 @@
   show(SKINS[0]);
   // One short quiet run when the page opens, so people see what it does. The buttons play it with sound.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    window.addEventListener('load', () => setTimeout(() => { if (!run && !Object.keys(live).length) demo(PARTS, 2, true); }, 700));
+    window.addEventListener('load', () => setTimeout(() => { if (!run && !Object.keys(live).length) demo([PARTS[0]], 2, true); }, 700));
 })();
