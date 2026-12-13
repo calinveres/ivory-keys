@@ -56,6 +56,10 @@
       ac = new (window.AudioContext || window.webkitAudioContext)();
       const comp = ac.createDynamicsCompressor(); out = ac.createGain(); out.gain.value = .5;
       out.connect(comp); comp.connect(ac.destination);
+      // Safari won't actually open the audio output until a sound is played inside a
+      // user gesture — even when the context says "running". Play one silent sample
+      // on this first gesture to unlock it, or notes stay inaudible on Safari.
+      try { const s = ac.createBufferSource(); s.buffer = ac.createBuffer(1, 1, 22050); s.connect(ac.destination); s.start(0); } catch (e) {}
     }
     if (ac.state === 'suspended') ac.resume();
   }
