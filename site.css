@@ -117,6 +117,10 @@ section h2 { font-size: clamp(36px, 5vw, 68px); letter-spacing: -.04em; line-hei
 .appshot { margin: 0; }
 .appshot img { width: 100%; height: auto; display: block; border-radius: 10px; filter: drop-shadow(0 20px 40px rgba(0,0,0,.28)); }
 .appshot figcaption { margin-top: 18px; text-align: center; color: var(--soft); font-size: clamp(16px, 1.8vw, 20px); }
+.skinsrow { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 0 20px; margin-top: 28px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.skinsrow figure { margin: 0; flex: 0 0 clamp(300px, 70vw, 560px); scroll-snap-align: start; }
+.skinsrow img { width: 100%; height: auto; display: block; border-radius: 10px; filter: drop-shadow(0 16px 28px rgba(0,0,0,.26)); }
+.skinsrow figcaption { margin-top: 12px; font-weight: 800; font-size: 17px; color: var(--ink); }
 
 .spec { margin-top: 48px; border-bottom: 1px solid var(--line); }
 .spec div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; padding: 17px 0; border-top: 1px solid var(--line); }
