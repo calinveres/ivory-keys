@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=37">
+<link rel="stylesheet" href="site.css?v=38">
 </head>
 <body>
 <div class="topband">
@@ -46,6 +46,10 @@
         <button class="btn" id="play" type="button" aria-pressed="false">Play the demo</button>
         <div class="parts"><button type="button" data-part="chords" aria-pressed="false">Chords</button><button type="button" data-part="arp" aria-pressed="false">Arp</button><button type="button" data-part="seq" aria-pressed="false">Sequence</button></div>
         <small>Or play it yourself: click the keys, or press A to ' on your own keyboard.</small>
+        <div class="sounds">
+          <h2>5 sounds <span>Switch while it plays.</span></h2>
+          <div class="snds" id="snds"></div>
+        </div>
       </div>
       <div class="skins">
         <h2>12 skins <span>These are the real thing. Pick one and it changes here.</span></h2>
@@ -226,6 +230,6 @@
   </footer>
 </div>
 <script src="skins.js?v=32"></script>
-<script src="keyboard.js?v=38"></script>
+<script src="keyboard.js?v=39"></script>
 </body>
 </html>

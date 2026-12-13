@@ -48,8 +48,8 @@
     chips.appendChild(b);
   });
 
-  // Sound: a small electric piano made in the browser.
-  let ac, out;
+  // Sound: a few small instruments made in the browser. `patch` is the one the visitor plays.
+  let ac, out, patch = 'epiano';
   const live = {};
   function audio() {
     if (!ac) {
@@ -63,7 +63,8 @@
     }
     if (ac.state !== 'running') ac.resume();
   }
-  // voice 'keys' for playing and chords, 'synth' for the arp and the sequence. Starts at `when`, lets go after `len` seconds if given.
+  // One note. `voice` picks the instrument (see SOUNDS). 'synth' also drives the arp and sequence.
+  // Starts at `when`, lets go after `len` seconds if given.
   function sound(n, vel, voice, when, len) {
     const t = Math.max(when || 0, ac.currentTime), f = 261.626 * Math.pow(2, n / 12), g = ac.createGain(), osc = [];
     const add = (type, hz, amt, to) => { const o = ac.createOscillator(), a = ac.createGain(); o.type = type; o.frequency.value = hz; a.gain.value = amt; o.connect(a); a.connect(to); osc.push(o); return o; };
@@ -73,7 +74,22 @@
       lp.frequency.setValueAtTime(700 + 3600 * vel * vel, t); lp.frequency.exponentialRampToValueAtTime(520, t + .28);
       add('sawtooth', f, .5, lp); add('square', f / 2, .4, lp); lp.connect(g); tail = 1.6;
       g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.3 * vel, t + .005); g.gain.exponentialRampToValueAtTime(.0004, t + 1.4);
+    } else if (voice === 'grand') {
+      // Acoustic piano: strong fundamental with a few bright partials and a quick-ish decay.
+      add('sine', f, 1, g); add('sine', f * 2, .32, g); add('sine', f * 3, .14, g); add('triangle', f, .3, g); tail = 2.6;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.32 * vel, t + .004); g.gain.exponentialRampToValueAtTime(.0004, t + 2.4);
+    } else if (voice === 'organ') {
+      // Drawbar organ: stacked sines, no decay — it holds while the key is down.
+      add('sine', f, 1, g); add('sine', f * 2, .6, g); add('sine', f * 3, .4, g); add('sine', f * 4, .22, g); tail = 8;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.24 * vel, t + .012);
+    } else if (voice === 'pad') {
+      // Warm pad: detuned saws through a slowly opening filter, soft attack, long hold.
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 1;
+      lp.frequency.setValueAtTime(380, t); lp.frequency.exponentialRampToValueAtTime(1900, t + .8);
+      add('sawtooth', f, .4, lp); add('sawtooth', f * 1.006, .4, lp); add('sawtooth', f * .994, .4, lp); lp.connect(g); tail = 6;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.2 * vel, t + .16);
     } else {
+      // 'epiano' (default): FM electric piano.
       const car = add('sine', f, 1, g), mg = ac.createGain(), mod = ac.createOscillator();
       add('triangle', f, .25, g); tail = 3.3;
       mod.frequency.value = f * 3; mg.gain.setValueAtTime(f * 1.5 * vel, t); mg.gain.exponentialRampToValueAtTime(f * .05, t + .7);
@@ -90,16 +106,38 @@
     up(n); keys[n].classList.add('on');
     // On Safari the very first note is dropped unless the context is actually running,
     // so wait for resume() before sounding it; after that it's instant.
-    if (ac && ac.state === 'running') live[n] = sound(n, .8, 'keys');
-    else { audio(); ac.resume().then(() => { live[n] = sound(n, .8, 'keys'); }).catch(() => {}); }
+    if (ac && ac.state === 'running') live[n] = sound(n, .8, patch);
+    else { audio(); ac.resume().then(() => { live[n] = sound(n, .8, patch); }).catch(() => {}); }
   }
   function up(n) { keys[n].classList.remove('on'); if (live[n]) { live[n].stop(); delete live[n]; } }
   const allUp = () => keys.forEach((_, n) => up(n));
 
+  // Sound picker: switch the instrument live, even while the demo is playing.
+  const SOUNDS = [
+    { id: 'epiano', name: 'Electric Piano' }, { id: 'grand', name: 'Grand Piano' },
+    { id: 'organ', name: 'Organ' }, { id: 'synth', name: 'Synth' }, { id: 'pad', name: 'Pad' }
+  ];
+  const snds = document.getElementById('snds');
+  if (snds) SOUNDS.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.id = s.id; b.textContent = s.name;
+    b.setAttribute('aria-pressed', s.id === patch);
+    b.onclick = () => {
+      patch = s.id;
+      snds.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.id === patch));
+      // A quick taste of the new sound when nothing is playing; during the demo the chords just change.
+      if (run) return;
+      const taste = () => { keys[0].classList.add('on'); const v = sound(0, .6, patch); setTimeout(() => { v.stop(); keys[0].classList.remove('on'); }, 440); };
+      if (ac && ac.state === 'running') taste();
+      else { audio(); ac.resume().then(taste).catch(() => {}); }
+    };
+    snds.appendChild(b);
+  });
+
   // The demo, in three parts of four bars, 16 steps to a bar. Each note is [step, length in steps, key, loudness].
   const STEP = .14, VI = [[0, 4, 7, 12], [2, 7, 11, 14], [0, 4, 9, 12], [0, 5, 9, 16]];
   const PARTS = [
-    { id: 'chords', pic: 'off', voice: 'keys', notes: bar => [[0, 5.6], [6, 3.6], [10, 5.6]].flatMap(([s, l], h) => VI[bar].map(k => [s, l, k, h ? .42 : .55])) },
+    { id: 'chords', pic: 'off', voice: 'keys', usePatch: true, notes: bar => [[0, 5.6], [6, 3.6], [10, 5.6]].flatMap(([s, l], h) => VI[bar].map(k => [s, l, k, h ? .42 : .55])) },
     { id: 'arp', pic: 'arp', voice: 'synth', notes: bar => Array.from({ length: 16 }, (_, i) => [i, .7, VI[bar][i % 4], i % 4 ? .5 : .75]) },
     { id: 'seq', pic: 'seq', voice: 'synth', notes: bar => [[0, 0, 1], [2, 0, 0], [3, 12, 1], [5, 7, 0], [6, 0, 0], [8, 10, 1], [10, 0, 0], [11, 12, 1], [13, 7, 0], [14, 10, 0]].map(([s, k, acc]) => [s, acc ? .9 : .6, k + [0, 0, 5, 3][bar], acc ? .95 : .5]) }
   ];
@@ -134,7 +172,7 @@
     // Sound is queued a moment ahead so the timing stays tight.
     const tick = () => { while (next < list.length && t0 + list[next].at < now() + .2) {
       const e = list[next++];
-      if (!silent) { r.sounds.push(sound(e.k, e.v, e.p.voice, t0 + e.at, e.len)); if (r.sounds.length > 24) r.sounds.shift(); }
+      if (!silent) { r.sounds.push(sound(e.k, e.v, e.p.usePatch ? patch : e.p.voice, t0 + e.at, e.len)); if (r.sounds.length > 24) r.sounds.shift(); }
       later(e.at, () => keys[e.k].classList.add('on')); later(e.at + e.len, () => keys[e.k].classList.remove('on'));
     } };
     r.tick = setInterval(tick, 40); tick();
